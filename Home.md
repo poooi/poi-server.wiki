@@ -53,5 +53,5 @@ BODY:
   mapLv: Number (甲乙丙. api_eventmap.api_selected_rank if this is an event map. Unknown or normal map is 0.)
   enemyShips: [Number] (body.api_ship_ke.slice(1, 7), 0 is useless)
   enemyFormation: Number (body.api_formation[1])
-  origin: String (Same as construction)\
+  origin: String (Same as construction)
 ```
