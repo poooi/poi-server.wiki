@@ -42,7 +42,7 @@ BODY:
 URL: http://[SERVER_NAME]/api/report/v2/drop_ship
 METHOD: POST
 BODY:
-  shipId: Number (The ship_id dropped)
+  shipId: Number (The ship_id got, -1 for nothing got)
   mapId: Number (Current map, 5-5 is 55, 1-6 is 16...)
   quest: String (api_quest_name from KanColle API, the name of current map)
   cellId: Number (api_no from KanColle API, the name of enemy's fleet)
