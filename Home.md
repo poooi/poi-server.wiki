@@ -2,7 +2,7 @@
 
 Server is running on http://poi.0u0.moe/ now.
 
-You can get latest data dumped from http://0u0.moe/public/poi-production.tar.gz.
+You can get latest data dumped from http://poi.0u0.moe/dump/poi-production.tar.gz.
 
 ## API
 
