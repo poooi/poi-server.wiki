@@ -77,17 +77,17 @@ Field | Type | Explanation
 `itemId` | `Number` | item to improve
 `stage` | `Number` | improve stage, [0,6) = 0, [6, 10) = 1, 10 = 2
 `day` | `Number` | day of week UTC+9 Tokyo/Japan
-`secretary` | `Number` | ship id of second slot, determined by `api_req_kousyou/remodel_slot`s `api_voice_ship_id`
+`secretary` | `Number` | ship id of second slot, determined by `api_req_kousyou/remodel_slot`'s `api_voice_ship_id`
 `fuel` | `Number` | 0 if no fuel consumed
 `ammo` | `Number` | similar to above
 `steel` | `Number` | similar to above
 `bauxite` | `Number` | similar to above
 `reqItemId` | `Number` | item id for consumed items, will be `-1` if no item consumed 
 `reqItemCount` | `Number` | 0 if no item consumed
-`buildkit` | `Number` | 
-`remodelkit` | `Number` | 
-`certainBuildkit` | `Number` |
-`certainRemodelkit` | `Number` |
+`buildkit` | `Number` | cannot be 0
+`remodelkit` | `Number` | cannot be 0
+`certainBuildkit` | `Number` | cannot be 0
+`certainRemodelkit` | `Number` | cannot be 0
 `upgradeToItemId` | `Number` | id for new item upgraded, only possible at stage 3, -1 if no information
 `upgradeToItemLevel` | `Number` | level for new item upgraded, -1 if no information
 `key` | `String` | key yp identify recipe, `r${recipeId}-i${itemId}-s${stage}-d${day}-s${secretary}`
