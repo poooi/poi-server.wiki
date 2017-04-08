@@ -66,6 +66,33 @@ Field | Type | Explanation
 `enemyFormation` | `Number` | api_formation[1]
 `origin` | `String` | (Same as construction)
 
+### Item remodel recipe
+
+```
+URL: http://[SERVER_NAME]/api/report/v2/remodel_recipe
+```
+Field | Type | Explanation
+--- | --- | ---
+`recipeId` | `Number` | recipe id, note that 101, 201, 301 will not be reported
+`itemId` | `Number` | item to improve
+`stage` | `Number` | improve stage, [0,6) = 0, [6, 10) = 1, 10 = 2
+`day` | `Number` | day of week UTC+9 Tokyo/Japan
+`secretary` | `Number` | ship id of second slot, determined by `api_req_kousyou/remodel_slot`s `api_voice_ship_id`
+`fuel` | `Number` | 0 if no fuel consumed
+`ammo` | `Number` | similar to above
+`steel` | `Number` | similar to above
+`bauxite` | `Number` | similar to above
+`reqItemId` | `Number` | item id for consumed items, will be `-1` if no item consumed 
+`reqItemCount` | `Number` | 0 if no item consumed
+`buildkit` | `Number` | 
+`remodelkit` | `Number` | 
+`certainBuildkit` | `Number` |
+`certainRemodelkit` | `Number` |
+`upgradeToItemId` | `Number` | id for new item upgraded, only possible at stage 3, -1 if no information
+`upgradeToItemLevel` | `Number` | level for new item upgraded, -1 if no information
+`key` | `String` | key yp identify recipe, `r${recipeId}-i${itemId}-s${stage}-d${day}-s${secretary}`
+`origin` | `String` | (Same as construction)
+
 ## Implementations
 
 Several KanColle tools/plugins have implemented supports for this, you can refer to them when in question:
