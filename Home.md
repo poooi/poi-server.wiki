@@ -2,7 +2,9 @@
 
 Server is running on http://poi.0u0.moe/ now.
 
-You can get latest data dumped from http://poi.0u0.moe/dump/poi-production.tar.gz.
+You can get latest data dumped from the linked below:
+
+https://poi.0u0.moe/dump/{dropshiprecords,createshiprecords,createitemrecords,selectrankrecords,passeventrecords,quests}.gz
 
 ## API
 
