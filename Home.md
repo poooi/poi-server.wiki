@@ -4,7 +4,18 @@ Server is running on http://poi.0u0.moe/ now.
 
 You can get latest data dumped from the linked below:
 
-https://poi.0u0.moe/dump/{dropshiprecords,createshiprecords,createitemrecords,selectrankrecords,passeventrecords,quests}.gz
+`https://poi.0u0.moe/dump/${file}`
+
+where file are one of the following:
+
++ aaci.csv.gz
++ quests.csv.gz
++ createitemrecords.gz
++ createshiprecords.gz
++ dropshiprecords.gz
++ passeventrecords.gz
++ reciperecords.gz
++ selectrankrecords.gz
 
 ## API
 
