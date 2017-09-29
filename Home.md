@@ -4,9 +4,9 @@ Server is running on http://poi.0u0.moe/ now.
 
 You can get latest data dumped from the linked below:
 
-`https://poi.0u0.moe/dump/${file}`
+`https://poi.0u0.moe/dump/FILE`
 
-where file are one of the following:
+where FILE are one of the following:
 
 + aaci.csv.gz
 + quests.csv.gz
