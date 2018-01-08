@@ -101,7 +101,7 @@ Field | Type | Explanation
 `remodelkit` | `Number` | cannot be 0
 `certainBuildkit` | `Number` | cannot be 0
 `certainRemodelkit` | `Number` | cannot be 0
-`upgradeToItemId` | `Number` | id for new item upgraded, only possible at stage 3, -1 if no information
+`upgradeToItemId` | `Number` | id for new item upgraded, only possible at stage 2, -1 if no information
 `upgradeToItemLevel` | `Number` | level for new item upgraded, -1 if no information
 `key` | `String` | key yp identify recipe, `r${recipeId}-i${itemId}-s${stage}-d${day}-s${secretary}`
 `origin` | `String` | (Same as construction)
