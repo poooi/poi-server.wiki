@@ -103,8 +103,10 @@ Field | Type | Explanation
 `certainRemodelkit` | `Number` | cannot be 0
 `upgradeToItemId` | `Number` | id for new item upgraded, only possible at stage 2, -1 if no information
 `upgradeToItemLevel` | `Number` | level for new item upgraded, -1 if no information
-`key` | `String` | key yp identify recipe, `r${recipeId}-i${itemId}-s${stage}-d${day}-s${secretary}`
+`key` | `String` | key to identify recipe, `r${recipeId}-i${itemId}-s${stage}-d${day}-s${secretary}`
 `origin` | `String` | (Same as construction)
+
+The client will fetch known recipes from server and only reports new ones, see [poi-plugin-report's implementation](https://github.com/poooi/plugin-report/blob/master/index.es#L339).
 
 ## Implementations
 
