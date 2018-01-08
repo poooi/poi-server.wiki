@@ -106,7 +106,7 @@ Field | Type | Explanation
 `key` | `String` | key to identify recipe, `r${recipeId}-i${itemId}-s${stage}-d${day}-s${secretary}`
 `origin` | `String` | (Same as construction)
 
-The client will fetch known recipes from server and only reports new ones, see [poi-plugin-report's implementation](https://github.com/poooi/plugin-report/blob/master/index.es#L339).
+The client will fetch known recipes from server and only report new ones, see [poi-plugin-report's implementation](https://github.com/poooi/plugin-report/blob/master/index.es#L339).
 
 ## Implementations
 
