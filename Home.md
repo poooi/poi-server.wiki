@@ -17,6 +17,12 @@ where FILE are one of the following:
 + reciperecords.gz
 + selectrankrecords.gz
 
+## Archives
+
+ship drop data will be wiped monthly after they are dumped.
+
+Monthly data archives will be available at http://poidb.0u0.moe
+
 ## API
 
 All APIs are following the same format: 
