@@ -70,20 +70,23 @@ Field | Type | Explanation
 ```
 URL: http://[SERVER_NAME]/api/report/v2/drop_ship
 ```
-Field | Type | Explanation
---- | --- | ---
-`shipId` | `Number` | The ship_id got, -1 for nothing got
-`mapId` | `Number` | (Current map, 5-5 is 55, 1-6 is 16...)
-`quest` | `String` | (api_quest_name from KanColle API, the name of current map)
-`cellId` | `Number` | api_no from KanColle API, the name of enemy's fleet
-`enemy` | `String` | (api_enemy_info.api_deck_name from KanColle API, the name of enemy's fleet deck)
-`rank` | `String` | One of: ('S', 'A', 'B', 'C', 'D', 'E')
-`isBoss` | `Boolean` | Set to `true` if it is a boss node (api_color_no == 5)
-`teitokuLv` | `Number` | (Same as construction)
-`mapLv` | `Number` | Event specific indicating difficulties chosen (甲乙丙). `api_eventmap.api_selected_rank` if this is an event map, 0 otherwise.
-`enemyShips` | `[Number]` | api_ship_ke.slice(1, 7), 0 is always `-1` therefore useless
-`enemyFormation` | `Number` | api_formation[1]
-`origin` | `String` | (Same as construction)
+Field | Type | API | Explanation
+--- | --- | --- | ---
+`shipId` | `Number` | `api_get_ship.api_ship_id` | Dropped ship id, `-1` if nothing
+`itemId` | `Number` | `api_get_useitem.api_useitem_id` | Dropped item id, `-1` if nothing
+`mapId` | `Number` | `api_maparea_id * 10 + api_mapinfo_no` | Current map id, 5-5 is `55`, 1-6 is `16`, etc.
+`quest` | `String` | `api_quest_name` | Name of the current map
+`cellId` | `Number` | `api_no` | Id of the current edge (path leading from previous to current node)
+`enemy` | `String` | `api_enemy_info.api_deck_name` | Name of the current node (enemy's fleet deck)
+`rank` | `String` | `api_win_rank` | Battle win rank, `'S'`, `'A'`, `'B'`, `'C'`, `'D'` or `'E'`
+`isBoss` | `Boolean` | `api_color_no == 5` | `true` if it is a boss node, `false` otherwise
+`teitokuLv` | `Number` | | (Same as construction)
+`mapLv` | `Number` | `api_eventmap.api_selected_rank` | Current map difficulty, `0` for regular (non-event) maps, `1` for 丁, `2` for 丙, `3` for 乙, `4` for 甲
+`enemyShips1` | `[Number]` | `api_ship_ke` | Ship ids of the main enemy fleet
+`enemyShips2` | `[Number]` | `api_ship_ke_combined` | Ship ids of the escort enemy combined fleet (if any, `[]` otherwise)
+`enemyFormation` | `Number` | `api_formation[1]` | Enemy fleet formation id
+`baseExp` | `Number` | `api_get_base_exp` | Base ship experience got
+`origin` | `String` |  | (Same as construction)
 
 ### Item remodel recipe
 
