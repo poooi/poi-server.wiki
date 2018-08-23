@@ -70,23 +70,23 @@ Field | Type | Explanation
 ```
 URL: http://[SERVER_NAME]/api/report/v2/drop_ship
 ```
-Field | Type | API | Explanation
---- | --- | --- | ---
-`shipId` | `Number` | `api_get_ship.api_ship_id` | Dropped ship id, `-1` if nothing
-`itemId` | `Number` | `api_get_useitem.api_useitem_id` | Dropped item id, `-1` if nothing
-`mapId` | `Number` | `api_maparea_id * 10 + api_mapinfo_no` | Current map id, 5-5 is `55`, 1-6 is `16`, etc.
-`quest` | `String` | `api_quest_name` | Name of the current map
-`cellId` | `Number` | `api_no` | Id of the current edge (path leading from previous to current node)
-`enemy` | `String` | `api_enemy_info.api_deck_name` | Name of the current node (enemy's fleet deck)
-`rank` | `String` | `api_win_rank` | Battle win rank, `'S'`, `'A'`, `'B'`, `'C'`, `'D'` or `'E'`
-`isBoss` | `Boolean` | `api_color_no == 5` | `true` if it is a boss node, `false` otherwise
-`teitokuLv` | `Number` | | (Same as construction)
-`mapLv` | `Number` | `api_eventmap.api_selected_rank` | Current map difficulty, `0` for regular (non-event) maps, `1` for 丁, `2` for 丙, `3` for 乙, `4` for 甲
-`enemyShips1` | `[Number]` | `api_ship_ke` | Ship ids of the main enemy fleet
-`enemyShips2` | `[Number]` | `api_ship_ke_combined` | Ship ids of the escort enemy combined fleet (if any, `[]` otherwise)
-`enemyFormation` | `Number` | `api_formation[1]` | Enemy fleet formation id
-`baseExp` | `Number` | `api_get_base_exp` | Base ship experience got
-`origin` | `String` |  | (Same as construction)
+Field | Type | Explanation
+--- | --- | ---
+`shipId` | `Number` | `api_get_ship.api_ship_id`, dropped ship id, `-1` if nothing
+`itemId` | `Number` | `api_get_useitem.api_useitem_id`, dropped item id, `-1` if nothing
+`mapId` | `Number` | `api_maparea_id * 10 + api_mapinfo_no`, current map id, 5-5 is `55`, 1-6 is `16`, etc.
+`quest` | `String` | `api_quest_name`, name of the current map
+`cellId` | `Number` | `api_no`, id of the current edge (path leading from previous to current node)
+`enemy` | `String` | `api_enemy_info.api_deck_name`, name of the current node (enemy's fleet deck)
+`rank` | `String` | `api_win_rank`, battle win rank, `'S'`, `'A'`, `'B'`, `'C'`, `'D'` or `'E'`
+`isBoss` | `Boolean` | `api_color_no == 5`, `true` if it is a boss node, `false` otherwise
+`teitokuLv` | `Number` | (Same as construction)
+`mapLv` | `Number` | `api_eventmap.api_selected_rank`, current map difficulty, `0` for regular (non-event) maps, `1` for 丁, `2` for 丙, `3` for 乙, `4` for 甲
+`enemyShips1` | `[Number]` | `api_ship_ke`, ship ids of the main enemy fleet
+`enemyShips2` | `[Number]` | `api_ship_ke_combined`, ship ids of the escort enemy combined fleet (if any, `[]` otherwise)
+`enemyFormation` | `Number` | `api_formation[1]`, enemy fleet formation id
+`baseExp` | `Number` | `api_get_base_exp`, base ship experience got
+`origin` | `String` | (Same as construction)
 
 ### Item remodel recipe
 
