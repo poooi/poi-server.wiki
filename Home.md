@@ -17,6 +17,10 @@ where FILE are one of the following:
 + reciperecords.gz
 + selectrankrecords.gz
 
+### How to consume the data
+
+All these datasets are exported via [mongodump](https://docs.mongodb.com/manual/reference/program/mongodump/). for large-size datasets, they are in `bson` format. An efficient way to make use of them is to set up a local mongo server and import the data with [mongorestore](https://docs.mongodb.com/manual/reference/program/mongorestore/), then query data with the mongo binding for your preferred language.
+
 ## Archives
 
 ship drop data will be wiped monthly after they are dumped.
