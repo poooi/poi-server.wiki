@@ -90,6 +90,8 @@ Field | Type | Explanation
 `enemyShips2` | `[Number]` | `api_ship_ke_combined`, ship ids of the escort enemy combined fleet (if any, `[]` otherwise)
 `enemyFormation` | `Number` | `api_formation[1]`, enemy fleet formation id
 `baseExp` | `Number` | `api_get_base_exp`, base ship experience got
+`teitokuId` | `String` | `sha1(api_member_id + '_' + api_nickname + '_' + api_nickname_id)` in `base64`, a hash unique per player
+`shipCounts` | `[Number]` | for `shipId != -1` stores all owned forms of that ship as `[base count, first remodel count, ...]`
 `origin` | `String` | (Same as construction)
 
 ### Item remodel recipe
