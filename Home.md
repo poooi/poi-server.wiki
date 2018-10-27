@@ -19,7 +19,33 @@ where FILE are one of the following:
 
 ### How to consume the data
 
-All these datasets are exported via [mongodump](https://docs.mongodb.com/manual/reference/program/mongodump/). for large-size datasets, they are in `bson` format. An efficient way to make use of them is to set up a local mongo server and import the data with [mongorestore](https://docs.mongodb.com/manual/reference/program/mongorestore/), then query data with the mongo binding for your preferred language.
+All these datasets are exported via [mongodump](https://docs.mongodb.com/manual/reference/program/mongodump/). For large-size datasets, they are in [BSON](http://bsonspec.org/) format (inside MongoDB [archive](https://www.mongodb.com/blog/post/archiving-and-compression-in-mongodb-tools)). An efficient way to make use of them is to set up a local MongoDB server and import the data with [mongorestore](https://docs.mongodb.com/manual/reference/program/mongorestore/), then query data with a MongoDB [binding](https://docs.mongodb.com/ecosystem/drivers/) for your preferred language (see also [awesome-mongodb](https://github.com/ramnes/awesome-mongodb) for other libraries, GUI, etc.).
+
+For example, for ship drops collection
+
+```sh
+# download the current dump
+curl -O https://poi.io/dump/dropshiprecords.gz
+# make directory for MongoDB
+mkdir db
+# start MongoDB
+mongod --dbpath db
+# in another terminal, import data from the archive
+# extracted data will be stored inside the created directory and used by MongoDB
+mongorestore --gzip --archive=dropshiprecords.gz -d poi-production
+# query from MongoDB with any client
+```
+
+Alternatively, the data can be processed directly as BSON
+
+```sh
+# download and extract the current dump
+curl -O https://poi.io/dump/dropshiprecords.gz
+gunzip dropshiprecords.gz
+# read BSON starting from its offset in the archive, see, e.g.
+# http://bsonspec.org/spec.html
+# https://www.npmjs.com/package/stream-bson
+```
 
 ## Archives
 
