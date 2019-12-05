@@ -1,21 +1,24 @@
 > Don't be evil.
 
-Server is running on http://poi.0u0.moe/ now.
+Server is running on https://poi.moe/ now.
 
 You can get latest data dumped from the linked below:
 
-`https://poi.0u0.moe/dump/FILE`
+`https://poi.moe/dump/FILE`
 
-where FILE are one of the following:
+where `FILE` are one of the following:
 
 + aaci.csv.gz
 + quests.csv.gz
++ quests.gz
 + createitemrecords.gz
 + createshiprecords.gz
 + dropshiprecords.gz
 + passeventrecords.gz
 + reciperecords.gz
 + selectrankrecords.gz
++ enemy-info.json
++ ship-stat.json
 
 ### How to consume the data
 
@@ -25,7 +28,7 @@ For example, for ship drops collection
 
 ```sh
 # download the current dump
-curl -O https://poi.io/dump/dropshiprecords.gz
+curl -O https://poi.moe/dump/dropshiprecords.gz
 # make directory for MongoDB
 mkdir db
 # start MongoDB
@@ -40,7 +43,7 @@ Alternatively, the data can be processed directly as BSON
 
 ```sh
 # download and extract the current dump
-curl -O https://poi.io/dump/dropshiprecords.gz
+curl -O https://poi.moe/dump/dropshiprecords.gz
 gunzip dropshiprecords.gz
 # read BSON starting from its offset in the archive, see, e.g.
 # http://bsonspec.org/spec.html
@@ -51,7 +54,7 @@ gunzip dropshiprecords.gz
 
 ship drop data will be wiped monthly after they are dumped.
 
-Monthly data archives will be available at http://poidb.0u0.moe
+Monthly data archives will be available at https://db.poi.moe/dump/.
 
 ## API
 
@@ -61,7 +64,7 @@ All APIs are following the same format:
 * Method: `POST`
 * Body: `data=[JSON_PAYLOAD]`
 
-where `SERVER_NAME` are currently `poi.0u0.moe`. For now there are 3 possible `API_NAME` available, namely `create_ship`, `create_item`, `drop_ship`. `JSON_PAYLOAD` is the JSON encoded / serialized data you are supposed to send, its content varies depending on `API_NAME`, see following sections for detail. 
+where `SERVER_NAME` are currently `api.poi.moe`. For now there are 3 possible `API_NAME` available, namely `create_ship`, `create_item`, `drop_ship`. `JSON_PAYLOAD` is the JSON encoded / serialized data you are supposed to send, its content varies depending on `API_NAME`, see following sections for detail. 
 
 ### Construction
 
@@ -147,7 +150,7 @@ Field | Type | Explanation
 `key` | `String` | key to identify recipe, `r${recipeId}-i${itemId}-s${stage}-d${day}-s${secretary}`
 `origin` | `String` | (Same as construction)
 
-The client will fetch known recipes from server and only report new ones, see [poi-plugin-report's implementation](https://github.com/poooi/plugin-report/blob/master/index.es#L339).
+The client will fetch known recipes from server and only report new ones, see [poi-plugin-report's implementation](https://github.com/poooi/plugin-report).
 
 ## Implementations
 
