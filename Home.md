@@ -1,26 +1,29 @@
 > Don't be evil.
 
-Server is running on https://poi.moe/ now.
+## Where to get the data
 
-You can get latest data dumped from the linked below:
+You can get latest data dumps from the following links (updated once every 24 hours):
 
-`https://poi.moe/dump/FILE`
++ https://api.poi.moe/dump/aaci.csv.gz (aggregate records)
++ https://api.poi.moe/dump/createitemrecords.gz (full records, reset monthly)
++ https://api.poi.moe/dump/createshiprecords.gz (full records, reset monthly)
++ https://api.poi.moe/dump/dropshiprecords.gz (full records, reset monthly)
++ https://api.poi.moe/dump/enemy-info.json (aggregate records)
++ https://api.poi.moe/dump/passeventrecords.gz (full records)
++ https://api.poi.moe/dump/quests.csv.gz (aggregate records)
++ https://api.poi.moe/dump/quests.gz (full records, first only)
++ https://api.poi.moe/dump/reciperecords.gz (aggregate records)
++ https://api.poi.moe/dump/selectrankrecords.gz (aggregate records per player)
++ https://api.poi.moe/dump/ship-stat.json (aggregate records)
++ `aacirecords`? (full records, reset monthly?)
++ `nightcontactrecords`? (full records, reset monthly?)
++ `night_battle_ci`? (full records)
++ `remodel_item`? (full records)
++ ~~`battle_api` (full records, disabled)~~
 
-where `FILE` are one of the following:
+For resetting collections archived data dumps for previous months are available from https://db.poi.moe/dump/.
 
-+ aaci.csv.gz
-+ quests.csv.gz
-+ quests.gz
-+ createitemrecords.gz
-+ createshiprecords.gz
-+ dropshiprecords.gz
-+ passeventrecords.gz
-+ reciperecords.gz
-+ selectrankrecords.gz
-+ enemy-info.json
-+ ship-stat.json
-
-### How to consume the data
+## How to use the data
 
 All these datasets are exported via [mongodump](https://docs.mongodb.com/manual/reference/program/mongodump/). For large-size datasets, they are in [BSON](http://bsonspec.org/) format (inside MongoDB [archive](https://www.mongodb.com/blog/post/archiving-and-compression-in-mongodb-tools)). An efficient way to make use of them is to set up a local MongoDB server and import the data with [mongorestore](https://docs.mongodb.com/manual/reference/program/mongorestore/), then query data with a MongoDB [binding](https://docs.mongodb.com/ecosystem/drivers/) for your preferred language (see also [awesome-mongodb](https://github.com/ramnes/awesome-mongodb) for other libraries, GUI, etc.).
 
@@ -28,7 +31,7 @@ For example, for ship drops collection
 
 ```sh
 # download the current dump
-curl -O https://poi.moe/dump/dropshiprecords.gz
+curl -O https://api.poi.moe/dump/dropshiprecords.gz
 # make directory for MongoDB
 mkdir db
 # start MongoDB
@@ -43,33 +46,29 @@ Alternatively, the data can be processed directly as BSON
 
 ```sh
 # download and extract the current dump
-curl -O https://poi.moe/dump/dropshiprecords.gz
+curl -O https://api.poi.moe/dump/dropshiprecords.gz
 gunzip dropshiprecords.gz
 # read BSON starting from its offset in the archive, see, e.g.
 # http://bsonspec.org/spec.html
 # https://www.npmjs.com/package/stream-bson
 ```
 
-## Archives
-
-ship drop data will be wiped monthly after they are dumped.
-
-Monthly data archives will be available at https://db.poi.moe/dump/.
-
 ## API
 
-All APIs are following the same format: 
+Server is running on https://api.poi.moe/.
 
-* URL: `http://[SERVER_NAME]/api/report/v2/[API_NAME]`
+All APIs are following the same format:
+
+* URL: `https://[SERVER_NAME]/api/report/v2/[API_NAME]`
 * Method: `POST`
 * Body: `data=[JSON_PAYLOAD]`
 
-where `SERVER_NAME` are currently `api.poi.moe`. For now there are 3 possible `API_NAME` available, namely `create_ship`, `create_item`, `drop_ship`. `JSON_PAYLOAD` is the JSON encoded / serialized data you are supposed to send, its content varies depending on `API_NAME`, see following sections for detail. 
+where `SERVER_NAME` is currently `api.poi.moe`. See the following sections for possible `API_NAME` values. `JSON_PAYLOAD` is the JSON encoded / serialized data you are supposed to send, its content varies depending on `API_NAME`, see the following sections for details.
 
 ### Construction
 
 ```
-URL: http://[SERVER_NAME]/api/report/v2/create_ship
+URL: https://[SERVER_NAME]/api/report/v2/create_ship
 ```
 
 Field | Type | Explanation
@@ -86,7 +85,7 @@ Field | Type | Explanation
 ### Development
 
 ```
-URL: http://[SERVER_NAME]/api/report/v2/create_item
+URL: https://[SERVER_NAME]/api/report/v2/create_item
 ```
 
 Field | Type | Explanation
@@ -101,7 +100,7 @@ Field | Type | Explanation
 ### Drop ship
 
 ```
-URL: http://[SERVER_NAME]/api/report/v2/drop_ship
+URL: https://[SERVER_NAME]/api/report/v2/drop_ship
 ```
 Field | Type | Explanation
 --- | --- | ---
@@ -126,7 +125,7 @@ Field | Type | Explanation
 ### Item remodel recipe
 
 ```
-URL: http://[SERVER_NAME]/api/report/v2/remodel_recipe
+URL: https://[SERVER_NAME]/api/report/v2/remodel_recipe
 ```
 Field | Type | Explanation
 --- | --- | ---
@@ -151,6 +150,8 @@ Field | Type | Explanation
 `origin` | `String` | (Same as construction)
 
 The client will fetch known recipes from server and only report new ones, see [poi-plugin-report's implementation](https://github.com/poooi/plugin-report).
+
+TODO: document other endpoints.
 
 ## Implementations
 
