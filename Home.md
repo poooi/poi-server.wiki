@@ -61,9 +61,16 @@ All APIs are following the same format:
 
 * URL: `https://[SERVER_NAME]/api/report/v2/[API_NAME]`
 * Method: `POST`
-* Body: `data=[JSON_PAYLOAD]`
+* Body: `data=[JSON_PAYLOAD]` or pure json object { data: [payload] }
+* Content-Type: `application/json` is recommended
+* Header: to support scenarios where `User-Agent` could not be set (e.g. in browser), we support a custom header `X-Reporter` to specify the reporter info
 
-where `SERVER_NAME` is currently `api.poi.moe`. See the following sections for possible `API_NAME` values. `JSON_PAYLOAD` is the JSON encoded / serialized data you are supposed to send, its content varies depending on `API_NAME`, see the following sections for details.
+where `SERVER_NAME` is currently `api.poi.moe`. See the following sections for possible `API_NAME` values. 
+
+~~`JSON_PAYLOAD` is the JSON encoded / serialized data you are supposed to send,~~
+
+__Update:__ we now recommend sending pure json payload.
+its content varies depending on `API_NAME`, see the following sections for details.
 
 ### Construction
 
