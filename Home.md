@@ -16,10 +16,11 @@ You can get latest data dumps from the following links (updated once every 24 ho
 + https://api.poi.moe/dump/selectrankrecords.gz (aggregate records per player)
 + https://api.poi.moe/dump/ship-stat.json (aggregate records)
 + `aacirecords`? (full records, reset monthly?)
++ `questreward`? (aggregate records)
 + `nightcontactrecords`? (full records, reset monthly?)
-+ `night_battle_ci`? (full records)
++ `nightbattleci`? (full records)
 + `remodel_item`? (full records)
-+ ~~`battle_api` (full records, disabled)~~
++ ~~`battleapi` (full records, disabled)~~
 
 For resetting collections archived data dumps for previous months are available from https://db.poi.moe/dump/.
 
